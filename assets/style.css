@@ -44,7 +44,7 @@ nav a[aria-current]::after {content:"";position:absolute;bottom:.18rem;left:0;ri
 .menu-toggle {display:none}
 /* Introduction */
 .hero {display:grid;grid-template-columns:1.05fr 1fr;gap:6%;align-items:center;padding:clamp(3.2rem,5.6vw,5.25rem) 0;isolation:isolate}
-body:has(.hero) {overflow-x:clip}
+html:has(.hero),body:has(.hero) {overflow-x:clip}
 .intro {position:relative;z-index:1}
 .eyebrow {color:var(--blue);text-transform:uppercase;letter-spacing:.115em;font-size:.81rem;font-weight:650;gap:.55rem}
 .eyebrow:before {content:"";height:2px;width:2rem;background:var(--blue);margin-right:.22rem}
