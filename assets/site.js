@@ -11,6 +11,31 @@
       menu.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); menu.focus();
     }
   });
+  function closeMenu() {
+    menu.setAttribute('aria-expanded', 'false');
+    nav.classList.remove('open');
+  }
+  nav.addEventListener('click', closeMenu);
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target) && !nav.contains(e.target)) closeMenu();
+  });
+  document.addEventListener('focusin', e => {
+    if (!menu.contains(e.target) && !nav.contains(e.target)) closeMenu();
+  });
+  const wave = document.querySelector('.wave');
+  if (wave) {
+    // Layer a family of curves behind the portrait.
+    for (let i = 0; i < 38; i++) {
+      const t = i / 37;
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M0 ${312 + 182*t} C165 ${475 - 240*t} 211 ${-114 + t*260} 404 ${130 + t*205} S650 ${573 - 500*t} 920 ${48 + 260*t}`);
+      path.setAttribute('stroke', '#487bfa');
+      path.setAttribute('stroke-opacity', String(0.18 + 0.3*t));
+      path.setAttribute('stroke-width', '1');
+      path.setAttribute('fill', 'none');
+      wave.append(path);
+    }
+  }
   const search = document.querySelector('#paper-search');
   const filters = [...document.querySelectorAll('.filter-button')];
   const papers = [...document.querySelectorAll('#paper-list .paper')];
@@ -38,6 +63,15 @@
     filters.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.filter === 'all')));
     applyFilters(); search.focus();
   });
+  const revealPaper = () => {
+    const paper = papers.find(el => '#' + el.id === location.hash);
+    if (!paper || !paper.hidden) return;
+    search.value = '';
+    filters[0].click();
+    paper.scrollIntoView();
+  };
+  window.addEventListener('hashchange', revealPaper);
+  if (search) applyFilters();
   let toastTimer;
   const notify = message => {
     const toast = document.querySelector('.toast'); if (!toast) return;
