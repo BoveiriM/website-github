@@ -127,7 +127,7 @@ dt {color:var(--ink);font-weight:600;font-size:.94rem}
 .filter-button[aria-pressed=true] {background:var(--blue);color:white;border-color:var(--blue)}
 .results-count,.bibliography-note {margin:1.4rem 0}
 .paper {display:grid;grid-template-columns:6rem minmax(0,1fr);padding:2rem 0;border-top:1px solid var(--line)}
-.paper:target,.home-section:target:not(#research,#experience,#about,#publications,#projects) {background:var(--wash);box-shadow:0 0 0 .75rem var(--wash)}
+.paper:target,.home-section:target:not(#research,#experience,#about,#publications,#projects,#hands-on) {background:var(--wash);box-shadow:0 0 0 .75rem var(--wash)}
 .paper-year {font-size:1.2rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .paper-topline {gap:.8rem;flex-wrap:wrap;margin-bottom:.65rem}
 .badge {font-size:.82rem;font-weight:550;color:#2049b8;background:#edf3ff;padding:.12rem .62rem;border-radius:6px}
@@ -244,3 +244,29 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.875rem;font-weight:4
   .actions {gap:.5rem}
   .social a {width:1.75rem}
 }
+
+/* Hands-on projects */
+.lab-credit {font-size:.875rem;color:var(--muted)}
+.lab-grid,.lab-feature {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem clamp(1.6rem,3.8vw,3.6rem)}
+.lab-grid {align-items:start}
+.lab-feature {grid-column:1/-1;align-items:center;padding-bottom:2.6rem;border-bottom:1px solid var(--line)}
+.lab-entry img {display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:1rem;background:var(--wash)}
+.lab-entry:not(.lab-feature) img {margin-bottom:1.55rem}
+.lab-entry h3 {margin:.65rem 0 .85rem;font-size:clamp(1.38rem,2vw,1.65rem);line-height:1.22;text-wrap:balance}
+.lab-entry .eyebrow {letter-spacing:.085em}
+.lab-feature h3 {font-size:clamp(1.65rem,2.4vw,2rem)}
+.lab-feature a {text-decoration:underline;text-decoration-color:#adc1ff}
+@media(min-width:881px) and (max-width:1060px) {
+  nav {gap:1.1rem}
+  .header-inner {gap:.75rem}
+  .wordmark {font-size:1.1rem}
+  .contact-btn {padding:.58rem .85rem}
+}
+@media(max-width:740px) {
+  .lab-grid,.lab-feature {grid-template-columns:minmax(0,1fr);gap:2rem}
+  .lab-feature {padding:0;border-bottom:0;gap:1.25rem}
+  .lab-entry:not(.lab-feature) img {margin-bottom:1.25rem}
+  .lab-entry+.lab-entry {border-top:1px solid var(--line);padding-top:2rem}
+  .lab-credit {font-size:.84rem;line-height:1.4}
+}
+@media print {.lab-entry {break-inside:avoid}}
