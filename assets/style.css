@@ -51,7 +51,9 @@ body:has(.hero) {overflow-x:clip}
 .hero h1 {font-size:clamp(4.5rem,7.5vw,6.65rem);line-height:.96;letter-spacing:-.041em;margin:1.4rem 0 1.65rem;font-weight:680}
 .hero h1 span {color:var(--blue)}
 .bio {font-size:clamp(1.12rem,1.52vw,1.32rem);line-height:1.56;max-width:29rem;letter-spacing:-.018em;text-wrap:pretty}
-.bio strong {color:var(--ink);font-weight:600}
+.statement {font-size:clamp(1.7rem,2.65vw,2.4rem);line-height:1.13;font-weight:550;letter-spacing:-.04em;color:var(--ink)}
+.statement em {font-family:Georgia,"Times New Roman",serif;font-size:1.1em;font-weight:400;letter-spacing:-.03em;color:var(--blue)}
+.statement + .bio {margin-top:1rem;text-wrap:balance}
 .actions {margin-top:2rem;gap:1.65rem}
 .button {background:var(--blue);color:white;padding:.86rem 1.32rem;box-shadow:0 4px 10px #194ed41c}
 .button:hover {background:#1644c6;transform:translateY(-2px)}
@@ -177,7 +179,8 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.875rem;font-weight:4
   main {padding-bottom:2.5rem}
   .hero {grid-template-columns:1fr;gap:2.35rem;padding:2.75rem 0}
   .hero h1 {font-size:clamp(3.5rem,15.7vw,5.4rem);margin:1.2rem 0}
-  .bio {font-size:1.1rem;max-width:33rem}
+  .statement {font-size:clamp(1.5rem,6.8vw,2rem)}
+  .bio {font-size:1.1rem;max-width:28rem}
   .actions {margin-top:1.5rem;gap:1.2rem}
   .photo {aspect-ratio:1.22;border-radius:1.2rem}
   .photo img {transform:scale(1.32)}
