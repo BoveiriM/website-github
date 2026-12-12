@@ -82,13 +82,16 @@
       </div>
     </article>
     <article class="lab-entry lab-feature" id="robust-regression">
-      <img id="credit-risk" src="./assets/lab/robust-regression.jpg" alt="Side-by-side sketches of a fitted line and an S-shaped logistic curve, with selected observations highlighted in orange" width="1050" height="700" loading="lazy" decoding="async"/>
+      <figure id="credit-risk">
+        <img src="./assets/lab/dro-weights.jpg" alt="Eight equally sized dots in the top row. In the bottom row, six blue dots shrink and two orange dots grow." width="1050" height="700" loading="lazy" decoding="async"/>
+        <figcaption style="margin-top:.75rem">Each dot represents one observation. The lower row gives the two orange cases more weight.</figcaption>
+      </figure>
       <div>
         <p class="eyebrow">Decision-making under uncertainty</p>
         <h3>Distributionally Robust Optimization</h3>
-        <p>What if cases that were rare in the training data become more common? I study this question for linear regression with squared error and logistic regression with log loss.</p>
-        <p>I compare standard training, which minimizes average loss, with two robust alternatives. Conditional value at risk (CVaR) minimizes the average of the largest losses. Distributionally robust optimization with a KL divergence bound (KL-DRO) minimizes the worst-case average loss under a limited shift in the weights of the observations.</p>
-        <p>In one application, I used <a href="https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients">credit card data</a> to estimate default probabilities. Both robust methods reduced loss on the worst 10% of predictions, while average loss rose overall.</p>
+        <p>How should we make decisions when rare events could become more common? Distributionally robust optimization (DRO) chooses the decision that minimizes the worst expected loss across a set of plausible probability distributions.</p>
+        <p>For linear and logistic regression, I compare two robust alternatives to minimizing average loss. Conditional value at risk (CVaR) averages the largest losses over a chosen fraction of cases. KL-DRO minimizes the worst average loss when observations are reweighted. A bound on Kullback–Leibler divergence limits how much the weights can change.</p>
+        <p>When I estimated <a href="https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients">credit card default probabilities</a>, both methods reduced the average log loss on the worst 10% of test predictions. The trade-off was higher average log loss across all predictions.</p>
       </div>
     </article>
   </div>
