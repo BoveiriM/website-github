@@ -67,12 +67,14 @@
         <p>I also worked with GPS receivers and inertial measurement units (IMUs). I used Kalman, complementary and Mahony filters to estimate orientation from gyroscope and accelerometer signals. The gyroscope tracks rapid rotation, while the gravity reference from the accelerometer helps correct tilt drift.</p>
       </div>
     </article>
-    <article class="lab-entry" id="two-wheeled-robot">
-      <img src="./assets/lab/mobile.jpg" alt="Two-wheeled mobile robot with its battery and electronics mounted above the axle" width="1050" height="700" loading="lazy" decoding="async"/>
+    <article class="lab-entry lab-feature" id="magnetic-levitation">
+      <img src="./assets/lab/maglev.jpg?v=2" alt="A steel ball levitating between an electromagnet above and a position sensor in the base below" width="1050" height="700" loading="lazy" decoding="async"/>
       <div>
-        <p class="eyebrow">Underactuated systems</p>
-        <h3>Balancing a two-wheeled robot</h3>
-        <p>The motors drive the wheels, but the robot also needs to stay upright. I used complementary and Kalman filters to estimate the robot’s state, including its tilt. A state-feedback controller then used those estimates to move the wheels beneath the leaning body and restore balance.</p>
+        <p class="eyebrow">Electromagnetic systems and actuators</p>
+        <h3>Stabilizing magnetic levitation with LQR and a Kalman filter</h3>
+        <p>After my master’s degree, I worked on magnetic levitation systems at a startup. I combined a linear quadratic regulator (LQR) with a Kalman filter to stabilize the system around its operating point.</p>
+        <p>The setup shown here illustrates why feedback matters. At a fixed coil current, a small rise brings the steel ball closer to the electromagnet. The stronger pull draws it closer still. An optical sensor in the base measures the ball’s height.</p>
+        <p>The Kalman filter combines noisy measurements with a model of the dynamics to estimate the state, including position and velocity. The LQR uses those estimates to adjust the magnetic force, balancing positioning accuracy against control effort.</p>
       </div>
     </article>
     <article class="lab-entry" id="reaction-wheel">
@@ -83,14 +85,12 @@
         <p>I stabilized a robot by changing the speed of an internal reaction wheel. When the motor accelerates the wheel in one direction, the robot’s body experiences a torque in the opposite direction. I used that torque to correct the robot’s tilt.</p>
       </div>
     </article>
-    <article class="lab-entry lab-feature" id="magnetic-levitation">
-      <img src="./assets/lab/maglev.jpg" alt="A steel ball suspended beneath a copper-wound electromagnet between two optical sensor heads" width="1050" height="700" loading="lazy" decoding="async"/>
+    <article class="lab-entry" id="two-wheeled-robot">
+      <img src="./assets/lab/mobile.jpg" alt="Two-wheeled mobile robot with its battery and electronics mounted above the axle" width="1050" height="700" loading="lazy" decoding="async"/>
       <div>
-        <p class="eyebrow">Electromagnetic systems and actuators</p>
-        <h3>Magnetic levitation with position feedback</h3>
-        <p>After my master’s degree, I worked on magnetic levitation systems at a startup. A central challenge in contactless positioning is that the actuator force depends on both coil current and air gap.</p>
-        <p>In the example shown here, an electromagnet holds a steel ball against gravity. At constant current, a slight rise narrows the gap and strengthens the pull, drawing the ball even closer. This makes the equilibrium unstable.</p>
-        <p>An optical sensor measures the ball’s height. The controller compares it with the target and adjusts the coil current, reducing the pull when the ball is too high and increasing it when the ball is too low. Feedback from the estimated vertical speed helps damp oscillations.</p>
+        <p class="eyebrow">Underactuated systems</p>
+        <h3>Balancing a two-wheeled robot</h3>
+        <p>The motors drive the wheels, but the robot also needs to stay upright. I used complementary and Kalman filters to estimate the robot’s state, including its tilt. A state-feedback controller then used those estimates to move the wheels beneath the leaning body and restore balance.</p>
       </div>
     </article>
     <article class="lab-entry lab-feature" id="robust-regression">
