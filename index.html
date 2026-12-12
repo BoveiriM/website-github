@@ -11,7 +11,7 @@
 <meta content="Mohamad Boveiri, PhD researcher at TU Delft. Optimization, control, and estimation. Research, publications and professional experience." property="og:description"/>
 <meta content="website" property="og:type"/>
 <link href="./assets/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="./assets/style.css?v=lab-projects-3" rel="stylesheet"/>
+<link href="./assets/style.css?v=lab-projects-4" rel="stylesheet"/>
 <script defer="" src="./assets/site.js?v=cbca6f0b"></script>
 <meta content="https://boveirim.github.io/website-github/assets/hero.jpg" property="og:image"/></head>
 <body>
@@ -49,20 +49,30 @@
         <p>I’m now modifying the Slotine–Li controller using the <a href="./publications/index.html#normalized-estimation">normalized parameter estimation laws from our paper</a>. My goal is to reduce the time it takes for tracking errors to decay.</p>
       </div>
     </article>
+    <article class="lab-entry" id="process-control">
+      <img src="./assets/lab/process.jpg" alt="Process control training rig with water tanks, pipes, a pressure gauge and a pump" width="1050" height="700" loading="lazy" decoding="async"/>
+      <div>
+        <p class="eyebrow">KNTU Process Control Lab</p>
+        <h3>Process control and instrumentation</h3>
+        <p>I used PID and model predictive control (MPC) to regulate temperature, pressure and liquid level. In each loop, a sensor measured the process variable and the controller adjusted the input to bring it back to its setpoint.</p>
+        <p>With PID, the correction depends on the current error, its history and its rate of change. With MPC, the controller predicts how the process will respond to a sequence of inputs and updates the plan at each measurement.</p>
+      </div>
+    </article>
+    <article class="lab-entry" id="motion-estimation">
+      <img src="./assets/lab/sensors.jpg" alt="An inertial sensor board on a tilting mount beside a rotary shaft encoder" width="1050" height="700" loading="lazy" decoding="async"/>
+      <div>
+        <p class="eyebrow">Instrumentation and metrology</p>
+        <h3>Measuring motion and filtering sensor signals</h3>
+        <p>I used optical encoders to estimate shaft speed and infrared sensors to measure distance. With an encoder, counting pulses over a longer interval reduces the effect of quantization but delays the detection of speed changes.</p>
+        <p>I also worked with GPS receivers and inertial measurement units (IMUs). I used Kalman, complementary and Mahony filters to estimate orientation from gyroscope and accelerometer signals. The gyroscope tracks rapid rotation, while the gravity reference from the accelerometer helps correct tilt drift.</p>
+      </div>
+    </article>
     <article class="lab-entry" id="two-wheeled-robot">
       <img src="./assets/lab/mobile.jpg" alt="Two-wheeled mobile robot with its battery and electronics mounted above the axle" width="1050" height="700" loading="lazy" decoding="async"/>
       <div>
         <p class="eyebrow">Underactuated systems</p>
         <h3>Balancing a two-wheeled robot</h3>
         <p>The motors drive the wheels, but the robot also needs to stay upright. I used complementary and Kalman filters to estimate the robot’s state, including its tilt. A state-feedback controller then used those estimates to move the wheels beneath the leaning body and restore balance.</p>
-      </div>
-    </article>
-    <article class="lab-entry" id="process-control">
-      <img src="./assets/lab/process.jpg" alt="Process control training rig with water tanks, pipes, a pressure gauge and a pump" width="1050" height="700" loading="lazy" decoding="async"/>
-      <div>
-        <p class="eyebrow">KNTU Process Control Lab</p>
-        <h3>Temperature, pressure and liquid level</h3>
-        <p>I used PID and model predictive control (MPC) to regulate temperature, pressure and liquid level. PID adjusts the input using the current error, its accumulation and its rate of change. MPC uses a process model to predict how different inputs will affect future measurements and chooses the next action accordingly.</p>
       </div>
     </article>
     <article class="lab-entry" id="reaction-wheel">
@@ -73,12 +83,14 @@
         <p>I stabilized a robot by changing the speed of an internal reaction wheel. When the motor accelerates the wheel in one direction, the robot’s body experiences a torque in the opposite direction. I used that torque to correct the robot’s tilt.</p>
       </div>
     </article>
-    <article class="lab-entry" id="motion-estimation">
-      <img src="./assets/lab/sensors.jpg" alt="An inertial sensor board on a tilting mount beside a rotary shaft encoder" width="1050" height="700" loading="lazy" decoding="async"/>
+    <article class="lab-entry lab-feature" id="magnetic-levitation">
+      <img src="./assets/lab/maglev.jpg" alt="A steel ball suspended beneath a copper-wound electromagnet between two optical sensor heads" width="1050" height="700" loading="lazy" decoding="async"/>
       <div>
-        <p class="eyebrow">State estimation</p>
-        <h3>Estimating orientation and speed</h3>
-        <p>I used complementary, Kalman and Mahony filters to estimate angular position from an inertial measurement unit (IMU). The gyroscope captures rapid rotations, while the accelerometer provides a gravity reference to correct tilt drift. I also estimated rotational speed from changes in encoder position over time.</p>
+        <p class="eyebrow">Electromagnetic systems and actuators</p>
+        <h3>Magnetic levitation with position feedback</h3>
+        <p>After my master’s degree, I worked on magnetic levitation systems at a startup. A central challenge in contactless positioning is that the actuator force depends on both coil current and air gap.</p>
+        <p>In the example shown here, an electromagnet holds a steel ball against gravity. At constant current, a slight rise narrows the gap and strengthens the pull, drawing the ball even closer. This makes the equilibrium unstable.</p>
+        <p>An optical sensor measures the ball’s height. The controller compares it with the target and adjusts the coil current, reducing the pull when the ball is too high and increasing it when the ball is too low. Feedback from the estimated vertical speed helps damp oscillations.</p>
       </div>
     </article>
     <article class="lab-entry lab-feature" id="robust-regression">

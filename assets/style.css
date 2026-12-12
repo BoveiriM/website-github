@@ -251,7 +251,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.875rem;font-weight:4
 .lab-grid {align-items:start}
 .lab-feature {grid-column:1/-1;align-items:center;padding-bottom:2.6rem;border-bottom:1px solid var(--line)}
 @media(min-width:741px) {
-  .lab-feature:last-child {padding:2.6rem 0 0;border-top:1px solid var(--line);border-bottom:0}
+  .lab-feature:not(:first-child) {padding:2.6rem 0 0;border-top:1px solid var(--line);border-bottom:0}
 }
 .lab-entry img {display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:1rem;background:var(--wash)}
 .lab-entry:not(.lab-feature) img {margin-bottom:1.55rem}
