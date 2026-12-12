@@ -11,7 +11,7 @@
 <meta content="Mohamad Boveiri, PhD researcher at TU Delft. Optimization, control, and estimation. Research, publications and professional experience." property="og:description"/>
 <meta content="website" property="og:type"/>
 <link href="./assets/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="./assets/style.css?v=lab-projects-2" rel="stylesheet"/>
+<link href="./assets/style.css?v=lab-projects-3" rel="stylesheet"/>
 <script defer="" src="./assets/site.js?v=cbca6f0b"></script>
 <meta content="https://boveirim.github.io/website-github/assets/hero.jpg" property="og:image"/></head>
 <body>
@@ -79,6 +79,15 @@
         <p class="eyebrow">State estimation</p>
         <h3>Estimating orientation and speed</h3>
         <p>I used complementary, Kalman and Mahony filters to estimate angular position from an inertial measurement unit (IMU). The gyroscope captures rapid rotations, while the accelerometer provides a gravity reference to correct tilt drift. I also estimated rotational speed from changes in encoder position over time.</p>
+      </div>
+    </article>
+    <article class="lab-entry lab-feature" id="credit-risk">
+      <img src="./assets/lab/credit-risk.jpg" alt="Blue credit card beside a loss distribution with its upper tail highlighted in orange" width="1050" height="700" loading="lazy" decoding="async"/>
+      <div>
+        <p class="eyebrow">Decision-making under uncertainty</p>
+        <h3>Estimating the risk of credit card default</h3>
+        <p>I compared three ways to fit a logistic regression model for the probability of default. Standard training minimizes average log loss. Conditional value at risk (CVaR) focuses on the largest losses. Distributionally robust optimization (KL-DRO) minimizes the worst-case average loss when the weights of individual borrowers can shift within a KL divergence bound.</p>
+        <p>On the <a href="https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients">UCI credit card dataset</a>, both robust variants reduced the average log loss among the worst 10% of test predictions, at the cost of higher average loss overall.</p>
       </div>
     </article>
   </div>
