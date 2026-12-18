@@ -13,25 +13,7 @@
 <link href="./assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="./assets/style.css?v=lab-projects-4" rel="stylesheet"/>
 <script defer="" src="./assets/site.js?v=cbca6f0b"></script>
-<meta content="https://boveirim.github.io/website-github/assets/hero.jpg" property="og:image"/>
-<style>
-#piezoelectric-actuator {row-gap:1.35rem}
-#piezoelectric-actuator figure {background:var(--wash);padding:clamp(.85rem,2vw,1.5rem);border-radius:1rem}
-#piezoelectric-actuator svg {width:100%;height:auto;font-size:16px;fill:var(--copy)}
-#piezoelectric-actuator figcaption {display:block;line-height:1.45;margin-top:.85rem}
-#piezoelectric-actuator .sweep {display:flex;gap:.45rem 1rem;flex-wrap:wrap;justify-content:space-between;font-size:.95rem;font-weight:600;font-variant-numeric:tabular-nums}
-#piezoelectric-actuator .sweep span {white-space:nowrap}
-#piezoelectric-actuator .charge {display:flex;gap:1rem;align-items:center;margin-top:1rem;font-weight:550;font-size:.95rem;color:var(--ink)}
-#piezoelectric-actuator input {flex:1;min-width:0;accent-color:var(--blue);cursor:pointer;height:1.65rem;margin:0}
-#piezoelectric-actuator details {grid-column:1/-1}
-#piezoelectric-actuator summary {color:var(--blue);font-weight:550;width:fit-content;padding:.4rem 0}
-#piezoelectric-actuator .model {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1.5rem 3rem;margin-top:1rem}
-#piezoelectric-actuator h4 {font-size:1.1rem;color:var(--ink);margin:0 0 .45rem}
-#piezoelectric-actuator .eq {font:1.2rem/1.65 "Cambria Math","Times New Roman",serif;color:var(--ink);margin:.7rem 0}
-#piezoelectric-actuator .eq sub,#piezoelectric-actuator .eq sup {font-size:.72em;line-height:0}
-@media(min-width:741px){#piezoelectric-actuator figure {grid-column:2;grid-row:1}}
-</style>
-</head>
+<meta content="https://boveirim.github.io/website-github/assets/hero.jpg" property="og:image"/></head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner">
@@ -86,87 +68,12 @@
       </div>
     </article>
     <article class="lab-entry lab-feature" id="piezoelectric-actuator" aria-labelledby="piezo-title">
+      <img src="./assets/lab/piezo.jpg" alt="Piezoelectric stack mounted in a metal flexure frame beside a displacement probe" width="1050" height="700" loading="lazy" decoding="async"/>
       <div>
         <p class="eyebrow">Precision motion control</p>
         <h3 id="piezo-title">Piezoelectric Actuator Adaptive Control</h3>
-        <p>I study how to make a piezoelectric stack follow a prescribed motion. The applied voltage changes the charge in the stack, which generates a force and moves the load. The motion, in turn, changes the voltage across the stack.</p>
-        <p>The same charge can correspond to different voltages. In the model shown here, the hysteresis voltage is +4 V when the charge first reaches 1 µC. After the charge rises to 3 µC and returns to 1 µC, the hysteresis voltage is −3 V.</p>
-        <p>My continuous-time controller calculates the charge needed for the desired motion. As the stack moves, the controller uses the charge tracking error to update its estimate of the hysteresis voltage and compensate for it. This requires only displacement and charge measurements.</p>
+        <p>Assuming known system parameters, I designed a continuous-time adaptive controller to drive the position tracking error to zero despite hysteresis.</p>
       </div>
-      <figure aria-labelledby="piezo-caption">
-        <div class="sweep" aria-live="polite">
-          <span style="color:var(--blue)">Rising <output id="piezo-up" for="piezo-q">+4 V</output></span>
-          <span style="color:#a44014">Falling <output id="piezo-down" for="piezo-q">−3 V</output></span>
-        </div>
-        <svg viewBox="0 0 440 265" role="img" aria-labelledby="sweep-title sweep-desc">
-          <title id="sweep-title">Hysteresis voltage versus charge</title>
-          <desc id="sweep-desc">The solid curve follows a charge increase from zero to three microcoulombs. The dashed curve follows the return to zero. The markers compare the two voltages at the selected charge.</desc>
-          <text x="12" y="26" font-weight="550">Hysteresis voltage (V)</text>
-          <path d="M46 44H406 M46 86H406 M46 149H406 M46 212H406 M46 233H406 M166 44V233 M286 44V233 M406 44V233" fill="none" stroke="#d7e0f0"/>
-          <path d="M46 44V233 M46 149H406" fill="none" stroke="#8696b1"/>
-          <g text-anchor="end"><text x="34" y="50">5</text><text x="34" y="92">3</text><text x="34" y="155">0</text><text x="34" y="218">−3</text><text x="34" y="239">−4</text></g>
-          <g text-anchor="middle"><text x="46" y="256">0</text><text x="166" y="256">1</text><text x="286" y="256">2</text><text x="406" y="256">3</text></g>
-          <g fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M46 149 166 65 286 44H406" stroke="#2456e5"/>
-            <path d="M406 44 166 212 46 233" stroke="#a44014" stroke-dasharray="8 7"/>
-            <path d="M226 47 238 52.4 229 61" stroke="#2456e5"/>
-            <path d="M320 95 315 107.7 329 108" stroke="#a44014"/>
-          </g>
-          <g id="piezo-cursor" transform="translate(166 0)">
-            <line y1="44" y2="233" stroke="#64758f" stroke-dasharray="3 4" stroke-width="1.5"/>
-            <circle cy="65" r="7" fill="#2456e5" stroke="white" stroke-width="2.5"/>
-            <circle cy="212" r="7" fill="#a44014" stroke="white" stroke-width="2.5"/>
-          </g>
-        </svg>
-        <label class="charge" for="piezo-q">Charge (µC)
-          <input type="range" min="0" max="3" step="0.1" value="1" id="piezo-q" aria-label="Charge in microcoulombs"/>
-          <output for="piezo-q" id="piezo-value">1.0</output>
-        </label>
-        <figcaption id="piezo-caption">Illustrative model. Move the slider to compare the two paths at the same charge.</figcaption>
-      </figure>
-      <details>
-        <summary>Actuator dynamics and continuous-time control law</summary>
-        <div class="model">
-          <div>
-            <h4>How charge drives motion</h4>
-            <p>I model the stack and its load as a damped mass and spring coupled to an electrical circuit. The mechanical and electrical balances are</p>
-            <div class="eq">mẍ + bẋ + k<sub>c</sub>x = f + gq<br/>Rq̇ = u + gx − q/C<sub>x</sub> − H[q](t).</div>
-            <p>Here, <i>x</i> is displacement, <i>q</i> is charge, <i>u</i> is the drive voltage and <i>f</i> is the external force. The coupling coefficient <i>g</i> converts charge into force and displacement into voltage.</p>
-            <p>To model the hysteresis voltage <i>H[q]</i>, I use a set of stop operators. Each follows changes in charge until it reaches its limit, then moves back when the charge reverses. Their normalized states form a vector φ(t) that retains information about past reversals. I approximate H[q](t) by a weighted sum of these states. The plot uses two stops starting at zero, with limits of 1 and 2 µC and weights of 3 and 2 V, respectively.</p>
-          </div>
-          <div>
-            <h4>How the controller compensates for hysteresis</h4>
-            <p>For a smooth target displacement <i>x</i><sub>d</sub> and nominal force <i>f</i><sub>d</sub>, the mechanical balance gives the desired charge. I define the charge error as the measured charge minus this reference.</p>
-            <div class="eq">q<sub>d</sub> = (mẍ<sub>d</sub> + bẋ<sub>d</sub> + k<sub>c</sub>x<sub>d</sub> − f<sub>d</sub>)/g<br/>e<sub>q</sub> = q − q<sub>d</sub>.</div>
-            <p>I add the estimated hysteresis voltage θ̂<sup>⊤</sup>φ to the command and continuously update the weights θ̂ using the charge error.</p>
-            <div class="eq">u = q/C<sub>x</sub> − gx + Rq̇<sub>d</sub> − κe<sub>q</sub> + θ̂<sup>⊤</sup>φ<br/>dθ̂/dt = −Γφe<sub>q</sub>.</div>
-            <p>With κ &gt; 0 and a symmetric positive definite gain Γ, the charge error tends to zero for an exact model with bounded features, consistent initial memory and a bounded, feasible reference. If the load matches the nominal force and the mechanics are stable, the displacement error also tends to zero. Tracking alone does not guarantee that every weight converges to its true value.</p>
-          </div>
-        </div>
-      </details>
-      <script>
-        (() => {
-          const slider = document.getElementById('piezo-q');
-          const cursor = document.getElementById('piezo-cursor');
-          const dots = cursor.querySelectorAll('circle');
-          const volts = v => (v < 0 ? '−' : v > 0 ? '+' : '') + Number(Math.abs(v).toFixed(1)) + ' V';
-          function comparePaths() {
-            const q = slider.valueAsNumber;
-            // Each stop follows the charge increment from initial rest or from the peak at 3 µC.
-            const stop = (limit, falling) => Math.max(-1, Math.min(1, (falling ? limit + q - 3 : q) / limit));
-            const voltage = falling => 3 * stop(1, falling) + 2 * stop(2, falling);
-            const up = voltage(false), down = voltage(true);
-            cursor.setAttribute('transform', 'translate(' + (46 + 120 * q) + ' 0)');
-            dots[0].setAttribute('cy', 149 - 21 * up);
-            dots[1].setAttribute('cy', 149 - 21 * down);
-            document.getElementById('piezo-value').value = q.toFixed(1);
-            document.getElementById('piezo-up').value = volts(up);
-            document.getElementById('piezo-down').value = volts(down);
-          }
-          slider.addEventListener('input', comparePaths);
-          comparePaths();
-        })();
-      </script>
     </article>
     <article class="lab-entry lab-feature" id="magnetic-levitation">
       <img src="./assets/lab/maglev.jpg?v=2" alt="A steel ball levitating between an electromagnet above and a position sensor in the base below" width="1050" height="700" loading="lazy" decoding="async"/>
