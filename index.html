@@ -13,7 +13,13 @@
 <link href="./assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="./assets/style.css?v=lab-projects-4" rel="stylesheet"/>
 <script defer="" src="./assets/site.js?v=cbca6f0b"></script>
-<meta content="https://boveirim.github.io/website-github/assets/hero.jpg" property="og:image"/></head>
+<meta content="https://boveirim.github.io/website-github/assets/hero.jpg" property="og:image"/>
+<style>
+@media (min-width:741px) {
+  #robot-arm + #piezoelectric-actuator {padding:0 0 2.6rem;border-top:0;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner">
@@ -49,6 +55,16 @@
         <p>I’m now modifying the Slotine–Li controller using the <a href="https://ieeexplore.ieee.org/document/11844246" rel="noopener noreferrer" target="_blank">normalized parameter estimation laws from our paper</a>. My goal is to reduce the time it takes for tracking errors to decay.</p>
       </div>
     </article>
+    <article class="lab-entry lab-feature" id="piezoelectric-actuator" aria-labelledby="piezo-title">
+      <img src="./assets/lab/piezo.jpg" alt="Piezoelectric stack mounted in a metal flexure frame beside a displacement probe" width="1050" height="700" loading="lazy" decoding="async"/>
+      <div>
+        <p class="eyebrow">Precision motion control</p>
+        <h3 id="piezo-title">Piezoelectric Actuator Adaptive Control</h3>
+        <p>We worked with an industry partner in the Netherlands on high-precision positioning of optical components. We derived a first-principles model of the piezoelectric actuator that relates the applied voltage to displacement through the actuator’s electrical and mechanical dynamics.</p>
+        <p>Several model parameters are uncertain, and the actuator exhibits hysteresis. For example, the same voltage can produce different displacements depending on whether the voltage is rising or falling.</p>
+        <p>To drive the position tracking error to zero despite these uncertainties, we designed a continuous-time adaptive controller. It estimates the uncertain model parameters online and uses the updated estimates to calculate the drive voltage.</p>
+      </div>
+    </article>
     <article class="lab-entry" id="process-control">
       <img src="./assets/lab/process.jpg" alt="Process control training rig with water tanks, pipes, a pressure gauge and a pump" width="1050" height="700" loading="lazy" decoding="async"/>
       <div>
@@ -65,14 +81,6 @@
         <h3>Measuring motion and filtering sensor signals</h3>
         <p>I used optical encoders to estimate shaft speed and infrared sensors to measure distance. With an encoder, counting pulses over a longer interval reduces the effect of quantization but delays the detection of speed changes.</p>
         <p>I also worked with GPS receivers and inertial measurement units (IMUs). I used Kalman, complementary and Mahony filters to estimate orientation from gyroscope and accelerometer signals. The gyroscope tracks rapid rotation, while the gravity reference from the accelerometer helps correct tilt drift.</p>
-      </div>
-    </article>
-    <article class="lab-entry lab-feature" id="piezoelectric-actuator" aria-labelledby="piezo-title">
-      <img src="./assets/lab/piezo.jpg" alt="Piezoelectric stack mounted in a metal flexure frame beside a displacement probe" width="1050" height="700" loading="lazy" decoding="async"/>
-      <div>
-        <p class="eyebrow">Precision motion control</p>
-        <h3 id="piezo-title">Piezoelectric Actuator Adaptive Control</h3>
-        <p>Assuming known system parameters, I designed a continuous-time adaptive controller to drive the position tracking error to zero despite hysteresis.</p>
       </div>
     </article>
     <article class="lab-entry lab-feature" id="magnetic-levitation">
