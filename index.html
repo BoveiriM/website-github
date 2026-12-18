@@ -90,8 +90,8 @@
         <p class="eyebrow">Precision motion control</p>
         <h3 id="piezo-title">Piezoelectric Actuator Adaptive Control</h3>
         <p>I study how to make a piezoelectric stack follow a prescribed motion. The applied voltage changes the charge in the stack, which generates a force and moves the load. The motion, in turn, changes the voltage across the stack.</p>
-        <p>Hysteresis makes the voltage depend on the path the charge has taken. At 1 µC, for example, the example gives a hysteresis voltage of +4 V on the way up and −3 V after the charge reaches 3 µC and falls back.</p>
-        <p>My continuous-time controller first calculates the charge needed for the desired motion. It then uses the difference between measured and desired charge to update the hysteresis estimate and adjust the drive voltage. The controller measures displacement and charge, so it needs no velocity sensor.</p>
+        <p>The same charge can correspond to different voltages. In the model shown here, the hysteresis voltage is +4 V when the charge first reaches 1 µC. After the charge rises to 3 µC and returns to 1 µC, the hysteresis voltage is −3 V.</p>
+        <p>My continuous-time controller calculates the charge needed for the desired motion. As the stack moves, the controller uses the charge tracking error to update its estimate of the hysteresis voltage and compensate for it. This requires only displacement and charge measurements.</p>
       </div>
       <figure aria-labelledby="piezo-caption">
         <div class="sweep" aria-live="polite">
